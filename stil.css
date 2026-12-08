@@ -53,6 +53,30 @@ a {
   color: var(--ana);
 }
 
+/* İlan ızgarası (Adım 4)
+   auto-fit + minmax: her sütun en az 280px; sığmazsa kendiliğinden alt satıra kırılır.
+   375px telefonda 1 sütun, 1200px ekranda 3 sütun olur. @media gerekmez. */
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.kart {
+  padding: 1rem;
+  background: white;
+  border: 1px solid var(--kenar);
+  border-top: 4px solid var(--ana);
+  border-radius: 6px;
+}
+
+.kart h3 {
+  margin-top: 0;
+  color: var(--ana);
+}
+
 /* Form */
 #basvuru label {
   display: block;
