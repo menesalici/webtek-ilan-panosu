@@ -44,6 +44,25 @@ function ciz(liste) {
   else durum("veri", `${liste.length} ilan`);
 }
 
+// Adım 6: Seçili alana ve arama metnine göre ilanları süzer, sonra çizer.
+// İki koşul birlikte uygulanır (filter → map zinciri).
+function suz() {
+  const secilenAlan = $("#alan").value;                       // "" ise tüm alanlar
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
+
+  const sonuc = ilanlar.filter((ilan) => {
+    const alanUygun = secilenAlan === "" || ilan.alan === secilenAlan;
+    const metin = (ilan.pozisyon + " " + ilan.firma).toLocaleLowerCase("tr");
+    const aramaUygun = metin.includes(aranan);
+    return alanUygun && aramaUygun;
+  });
+
+  ciz(sonuc); // hiç ilan kalmazsa ciz() durumu "bos" yapar
+}
+
+$("#alan").addEventListener("change", suz);
+$("#arama").addEventListener("input", suz);
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -55,7 +74,7 @@ async function baslat() {
 
     ilanlar = await yanit.json(); // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
 
-    ciz(ilanlar);
+    suz(); // süzgeç ve arama kutusundaki değerlere göre çiz
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
